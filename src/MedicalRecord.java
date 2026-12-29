@@ -27,17 +27,11 @@ public class MedicalRecord {
 
     // Getter
 
-    public int getVaccinationCount() {
-        return vaccinationCount;
-    }
+    public int getVaccinationCount() {return vaccinationCount;}
 
-    public boolean hasAllergies() {
-        return hasAllergies;
-    }
+    public boolean hasAllergies() {return hasAllergies;}
 
-    public String getLastCheckup() {
-        return lastCheckup;
-    }
+    public String getLastCheckup() {return lastCheckup;}
 
     // Action
 
