@@ -48,7 +48,11 @@ public class Pet {
     }
 
     public void setAge(int age) {
-        validateAge(age);
+        if (age < 0){
+            throw new
+                    IllegalArgumentException("Age cannot be negative");
+        }
+        this.age = age;
     }
 
     public void setOwner(Owner owner) {
@@ -65,12 +69,10 @@ public class Pet {
         medicalRecord.addVaccination(date);
     }
 
-    protected void validateAge(int age){
-        if (age < 0){
-            throw new
-                    IllegalArgumentException("Age cannot be negative");
-        }
-        this.age = age;
+    protected void validateFoodAmount(double amount){
+       if (amount <= 0){
+           throw new IllegalArgumentException("Food amount must be positive");
+       }
     }
 
     public void makeSound() {
