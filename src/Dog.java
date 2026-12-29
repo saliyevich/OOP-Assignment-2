@@ -1,26 +1,26 @@
 public class Dog extends Pet{
-    private final String breed;
+    private final int energyLevel;
 
     // Constructor
 
     public Dog(String name, int age,
-               String breed,
+               int energyLevel,
                int vaccinationCount,
                boolean hasAllergies,
                String lastCheckup,
                Owner owner){
         super(name, age, vaccinationCount,hasAllergies, lastCheckup, owner);
-        if (breed == null || breed.isBlank()){
+        if (energyLevel < 0 || energyLevel > 10){
             throw new
-                    IllegalArgumentException("Breed cannot be empty");
+                    IllegalArgumentException("Energy level must be between 0 and 10");
         }
-        this.breed = breed;
+        this.energyLevel = energyLevel;
     }
 
     // Getter
 
-    public String getBreed() {
-        return breed;
+    public int getEnergyLevel() {
+        return energyLevel;
     }
 
     // Action
@@ -38,9 +38,15 @@ public class Dog extends Pet{
         System.out.println("Dog received " + amount + " grams of food");
     }
 
+    public void play(){
+            System.out.println("Dog is playing " +
+                    "\nEnergy level: " + energyLevel);
+    }
+
     //Override
     @Override
     public void makeSound(){
+        super.makeSound();
         System.out.println("Woof!");
     }
 
@@ -52,7 +58,7 @@ public class Dog extends Pet{
     @Override
     public String toString(){
         return super.toString() +
-                "\nBreed: " + breed;
+                "\nEnergy level: " + energyLevel;
     }
 
 }
